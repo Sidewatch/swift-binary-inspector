@@ -8,19 +8,19 @@ Every inspection type is read-only and never mutates the `Data` it is handed. Th
 
 ## Features
 
-- 🔟 **Hex dump** — `HexDump.rows(of:)` yields structured rows (offset + raw bytes + ASCII gutter) so a view can colorize each byte cell, or `HexDump.render(_:)` for a classic `xxd`-style string
-- 🔮 **Magic-byte identification** — `MagicBytes.identify(_:)` names ~30 formats (images, archives, executables, audio/video, fonts, SQLite…) with extension, MIME, and a coarse category; handles the `0xCAFEBABE` Mach-O-universal vs Java-class ambiguity
-- 🔤 **String extraction** — `BinaryStrings.extract(from:minLength:encoding:)` recovers printable ASCII and UTF-16 (LE/BE) runs, each tagged with its byte offset
-- 📊 **Entropy** — `Entropy.shannon(_:)` (whole-file, 0–8 bits/byte) and `Entropy.blocks(_:blockSize:)` (per-block profile) to spot compressed/encrypted regions
-- 🔎 **Byte search** — `ByteSearch.findString(_:in:)` / `findHex(_:in:)` return every match offset; `parseHex(_:)` distinguishes a bad pattern (`nil`) from no matches (`[]`)
-- 🧬 **Executable headers** — `BinaryFormat.parse(_:)` reports format, word size, byte order, CPU architecture, and object type for Mach-O (thin + universal), ELF, PE/COFF, Java class, and WASM
+- **Hex dump** — `HexDump.rows(of:)` yields structured rows (offset + raw bytes + ASCII gutter) so a view can colorize each byte cell, or `HexDump.render(_:)` for a classic `xxd`-style string
+- **Magic-byte identification** — `MagicBytes.identify(_:)` names ~30 formats (images, archives, executables, audio/video, fonts, SQLite…) with extension, MIME, and a coarse category; handles the `0xCAFEBABE` Mach-O-universal vs Java-class ambiguity
+- **String extraction** — `BinaryStrings.extract(from:minLength:encoding:)` recovers printable ASCII and UTF-16 (LE/BE) runs, each tagged with its byte offset
+- **Entropy** — `Entropy.shannon(_:)` (whole-file, 0–8 bits/byte) and `Entropy.blocks(_:blockSize:)` (per-block profile) to spot compressed/encrypted regions
+- **Byte search** — `ByteSearch.findString(_:in:)` / `findHex(_:in:)` return every match offset; `parseHex(_:)` distinguishes a bad pattern (`nil`) from no matches (`[]`)
+- **Executable headers** — `BinaryFormat.parse(_:)` reports format, word size, byte order, CPU architecture, and object type for Mach-O (thin + universal), ELF, PE/COFF, Java class, and WASM
 - **Mach-O structure** — `MachOParser.parse(_:)` reads a thin or universal (`fat_arch` and `fat_arch_64`) Mach-O file: slices, header, every load command, segments and sections, linked dylibs with their versions and kinds, install name, rpaths, UUID, build/minimum-OS versions, `LC_MAIN`, code-signature and encryption ranges. `MachOParser.symbols(in:image:limit:)` reads the symbol table on demand. `MachOImage` maps addresses to file offsets and back. Every offset is absolute in the file, and a damaged file yields what could be read plus a list of `issues`, never a crash. Validated against `lipo`, `otool` and `nm` over every Mach-O file in the system and application folders (see `AUDIT.md`)
-- 🔢 **Scalar decoding** — `BinaryValues.decode(_:at:endianness:)` reads the bytes at one offset back as Int/UInt 8·16·32·64, Float32/64 and ASCII, for a data-inspector panel beside a hex caret. The row set is fixed regardless of remaining length — spans that overrun report `inRange == false` rather than vanishing, so rows never shift under the caret
-- 🔀 **Byte diff** — `BinaryDiff.compare(_:_:)` compares two blobs **offset for offset** and returns maximal differing runs. Deliberately not a resyncing diff: over binary data that heuristic invents alignments (a run of `0x00` matches anything). Unequal lengths are compared over the common prefix, with the tail reported as `lengthDelta` so "this file is longer" is never confused with "these bytes changed"
-- ✏️ **Editing** — `BinaryBuffer` is a piece table: `insert`/`remove`/`replace`/`overwrite` at any offset, with undo/redo. An insert near the start of a large file rearranges a small piece list instead of moving the bytes. `hexRows(bytesPerRow:from:)` reads a window without materializing the document, so a virtualized hex view stays cheap after edits
-- 🛡 **Bounds-checked** — every multi-byte read returns `nil` past the end, so truncated/garbage files are "unrecognized", never a crash
-- 🪶 **Small** — Foundation plus swift-foundation-extensions
-- 🍎 **Cross-platform** — iOS, macOS, tvOS, watchOS, visionOS
+- **Scalar decoding** — `BinaryValues.decode(_:at:endianness:)` reads the bytes at one offset back as Int/UInt 8·16·32·64, Float32/64 and ASCII, for a data-inspector panel beside a hex caret. The row set is fixed regardless of remaining length — spans that overrun report `inRange == false` rather than vanishing, so rows never shift under the caret
+- **Byte diff** — `BinaryDiff.compare(_:_:)` compares two blobs **offset for offset** and returns maximal differing runs. Deliberately not a resyncing diff: over binary data that heuristic invents alignments (a run of `0x00` matches anything). Unequal lengths are compared over the common prefix, with the tail reported as `lengthDelta` so "this file is longer" is never confused with "these bytes changed"
+- **Editing** — `BinaryBuffer` is a piece table: `insert`/`remove`/`replace`/`overwrite` at any offset, with undo/redo. An insert near the start of a large file rearranges a small piece list instead of moving the bytes. `hexRows(bytesPerRow:from:)` reads a window without materializing the document, so a virtualized hex view stays cheap after edits
+- **Bounds-checked** — every multi-byte read returns `nil` past the end, so truncated/garbage files are "unrecognized", never a crash
+- **Small** — Foundation plus swift-foundation-extensions
+- **Cross-platform** — iOS, macOS, tvOS, watchOS, visionOS
 
 ## Requirements
 
