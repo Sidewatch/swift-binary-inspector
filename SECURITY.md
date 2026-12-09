@@ -7,7 +7,7 @@
 > **Security** tab → **Report a vulnerability**
 
 That gives us a private thread with no email round-trip. If it is unavailable, email
-**davidmichaelsherlock@icloud.com** with `[security]` in the subject.
+**david@davidsherlock.com** with `[security]` in the subject.
 
 Include what an attacker gains, the steps to reproduce, and the version or commit. A rough
 report of a real issue beats a polished report of a non-issue — send it even if you are unsure.
